@@ -1,0 +1,41 @@
+# ── 构建产物（同盘构建目录 kb-build / kb-build2 也在其中）
+build/
+build-out/
+app/build/
+.gradle/
+.kotlin/
+kb-build/
+kb-build2/
+*.hprof
+
+# ── 本机路径与密钥：绝不能进仓库
+local.properties
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# ── 发布包：体积大。releases/ 里的 README.md 与 CHANGELOG.md 要留
+*.apk
+
+# ── 调试残留（真机排查时导出的库副本、系统 dump）
+.dbg/
+.zen.txt
+.pwr.txt
+.mi.txt
+.aw.txt
+
+# ── 临时截图（真机验收用，都是 . 开头的隐藏文件）
+.[a-z0-9]*.png
+file_*.png
+
+# ── 真机排查时的一次性脚本与 uiautomator dump
+.ui.xml
+.dump.py
+.uidump*.py
+.revert*.py
+.p[0-9]*.py
+
+
+# 提交信息临时文件（我用 git commit -F 写长中文说明）
+.commitmsg.txt

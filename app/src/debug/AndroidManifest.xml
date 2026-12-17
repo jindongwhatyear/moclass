@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  仅 debug 变体使用的清单，AGP 会与 main/AndroidManifest.xml 合并。
+  这里声明的接收器不会进入 release 包（对应代码在 app/src/debug/java 下，同理）。
+  用途：发一条广播就能触发与生产同一路径构造的倒计时通知，配合 HyperIsland 观察岛左右布局。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name=".debug.DebugIslandPreviewReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.moning.kebiao.debug.PREVIEW_ISLAND" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

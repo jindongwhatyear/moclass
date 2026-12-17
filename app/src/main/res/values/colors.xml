@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#2F6BFF</color>
+
+    <!-- 桌面小部件：一律用深色卡片（和小爱课程表一致），
+         浅色壁纸上是独立一块，深色壁纸上也不会糊成一片白 -->
+    <color name="widget_card">#F2171A20</color>
+    <color name="widget_title">#FFFFFFFF</color>
+    <color name="widget_text">#FFD7DBE3</color>
+    <color name="widget_dim">#FF9AA1AE</color>
+    <color name="widget_accent_default">#FF6B7280</color>
+</resources>

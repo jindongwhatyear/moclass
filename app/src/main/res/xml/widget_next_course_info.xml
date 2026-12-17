@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  小部件声明。
+
+  - targetCellWidth/Height 只在 Android 12+ 生效，minWidth/minHeight 给老系统用，
+    两组数值要互相兜得住（4x2 格 ≈ 250x110dp）
+  - updatePeriodMillis 最低就是 30 分钟，只能当兜底；
+    真正"到点就换内容"靠 AlarmReceiver（上下课闹钟）顺带刷新
+  - previewLayout 让选择器直接显示真实布局（Android 12+）
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_next_course_desc"
+    android:initialLayout="@layout/widget_next_course"
+    android:minHeight="110dp"
+    android:minResizeHeight="90dp"
+    android:minResizeWidth="170dp"
+    android:minWidth="250dp"
+    android:previewLayout="@layout/widget_next_course"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="2"
+    android:targetCellWidth="4"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

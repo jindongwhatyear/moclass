@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">莫莫的表</string>
+    <string name="channel_reminder_name">上课提醒</string>
+    <string name="channel_reminder_desc">上课前提前提醒、下课后播报今日下一节</string>
+    <string name="channel_countdown_name">倒计时</string>
+    <string name="channel_countdown_desc">在状态栏常驻显示距离上课/下课的时间</string>
+    <string name="channel_countdown_live_name">倒计时（实时通知）</string>
+    <string name="channel_countdown_live_desc">Android 16 实时通知；澎湃 3.0.300+ 会显示在超级岛</string>
+    <string name="notif_countdown_title">莫莫的表</string>
+
+    <string name="widget_next_course_label">下一节课</string>
+    <string name="widget_next_course_desc">桌面上显示正在上或接下来要上的那节课</string>
+</resources>

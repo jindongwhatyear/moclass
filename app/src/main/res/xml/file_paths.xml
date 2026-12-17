@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  分享给 AI 的说明（.md）走这里：文件先写到 cache/share/，再用 FileProvider 换一个 content:// URI
+  交给系统分享面板。刻意只暴露这一个子目录 —— FileProvider 一旦配宽了，
+  等于把整个私有目录（含数据库、设置）都开到外面。
+-->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>
