@@ -1,72 +1,200 @@
-# 莫莫的表
+# MoClass
 
-一个 Android 课表 App：周课表、上下课提醒、超级岛/焦点通知、上课自动静音、多份课表，
-以及一套可由用户自己生成、互相分享的导入模板（不内置任何学校）。
+**本项目为纯AI项目，若有做得不好的地方还请各位大佬理解，这是大学生的第一个AI项目**
 
-当前版本 **v1.9.25（versionCode 53）**。
+## 这是什么
+
+本人是一位大学生，平时课前看课程表的需求较高（因为跟本不记在哪上课）
+
+市面上的课程表软件多数极为臃肿 **比如我一开始用的`超级课程表`** 非常的臃肿，体积大打开慢内置广告以及一堆用不上的功能等问题
+
+`小爱同学`自带的课程表又有问题，它是一个类web的形式，导致临近教学楼的时候网络不好经常打不开，其他的功能挺好的
+
+因此在大二学年的第一个学期（又正好赶上大AI时代）让Deep Seek帮我搓了一个离线小体积启动快功能简单的安卓端课表软件
+
+
+当前最新版本 **v1.9.25（versionCode 53）**。 **想直接下载？见 [版本发布](http://160.202.254.65:10201/jindongwhatyear/moclass/releases)。**
+
+
+---
 
 ## 功能
 
-| 模块 | 做了什么 |
-|---|---|
-| 周课表 | 周次（含单双周、断档周次）、左右滑动切换周、非本周的课画灰底（可关）、点格子加课 |
-| 作息 | 节数（上午/下午/晚上）、每节课起止、默认课时时长、课间休息、每周起始日（周日/周一） |
-| 提醒 | 课前弹窗（可设提前量）、锁屏全屏提醒、下课后播报下一节；总开关与各提醒开关分层控制 |
-| 实时通知 | 状态栏常驻倒计时、超级岛/焦点通知（原生 AOSP / HyperIsland / 自带悬浮岛），不支持的系统自动降级成普通常驻通知 |
-| 免打扰 | 上课时段自动静音、下课恢复（系统勿扰权限），以课表为准实时对账 |
-| 假期模式 | 指定日期不排提醒、不静音、倒计时也不挂 |
-| 多份课表 | 新建/切换/编辑/归档/删除/逐张导出 JSON；切换课表不动作息 |
-| 导入 | 三步向导（选文件 → 核对 → 导入方式），支持 `.xls`（BIFF8）、`.xlsx` 以及网页表格格式 |
-| 模板 | App 不预置任何学校模板；支持导入/导出/分享 JSON 模板，可生成给 AI 的说明辅助制作模板 |
-| 其他 | 桌面小部件（下一节课）、导入可撤销、备份导出/导入、提醒自检与保活引导 |
+这个课表软件能做什么呢， 它当然有最基础课程表的功能（这是废话）
+
+- **课前提醒** 课前20分钟主动调用系统通知提醒你下节课在哪上，是什么课；在上课前十分钟在高版本安卓设备上可以进化为焦点通知，小米的hyper os可以借助[hyper island](https://github.com/1812z/HyperIsland) 实现上岛，优先级比音乐低。每个提醒的时间均可单独设置。
+
+- **假期模式** 可以快速的设置假期，比如说你的课表安排到了国庆，但但是众所周知国庆是放假的，你又不想被上课的提醒打扰（还有一个其他的原因，下面会说），这个时候打开假期这个界面选择假期的日期，最多可以一次性把未来两周的假期提前选择好，这样到了假期的那天将不会有任何通知打扰你。
+
+- **上课不许出音** 这个功能可以在你到上课的时间内自动开启免打扰和静音，下课自动解除，如果上面不设置假期的话，他会照常生效，在你假期快乐开黑的时候把你的声音全掐了。当然这套静音做的很绝，不仅仅是免打扰这么简单，他会把媒体音量静音，只要你不手动改回来，基本能杜绝意外的出音。当然我的印象中小爱课程表也有这个功能，但是要你手动去通知栏点击“上课免打扰”才生效，且并非100%触发这个提醒&静音并不是全局，仅仅免打扰。
+
+- **超小体积** 在安卓17的hyper os4机器上安装仅占用20MB的存储空间（我觉得还是有点大了）；启动特别快，只要不是配置特别低的手机基本都能做到秒开，绝对干净无广告，对于现代的手机把它挂在后台跟没有一样。
+
+- **会一直呆在你的手机后台** 它自带看门狗，理论上只要你的权限给够他就能在被你手动杀死之后自动拉起（但是只要你不手动打开它在后台是看不见的），这是为了实现他的一系列功能
 
 ## 构建
 
-需要 **JDK 21** 和 **Android SDK 35**（`local.properties` 里写 `sdk.dir=...`，该文件不入库）。
+**涉及到构建应用和测试的部分均为AI编写**
 
-```bash
-# 调试包（applicationId 带 .debug 后缀，可与正式包共存）
-./gradlew :app:assembleDebug
+本项目是 Kotlin + Jetpack Compose 的 Android 工程，使用项目自带的 Gradle Wrapper 构建，无需手动安装 Gradle。
 
-# 正式包（默认回落 debug 签名；提供 keystore.properties 后使用正式签名）
-./gradlew :app:assembleRelease
+### 环境要求
+
+- **JDK 21**：请确保 `JAVA_HOME` 指向 JDK 21（Gradle / AGP 不接受过低或过高的 JDK）
+- **Android SDK 35**：安装 Android 35（API 35）平台及对应 Build-Tools；可通过 Android Studio 的 SDK Manager 或 `sdkmanager` 安装
+- 首次构建需要联网下载依赖（工程已配置阿里云、Google、Maven Central 仓库）
+
+### 配置 Android SDK
+
+任选一种方式：
+
+1. 设置环境变量 `ANDROID_HOME`（或 `ANDROID_SDK_ROOT`）指向 Android SDK 根目录；
+2. 在工程根目录创建 `local.properties`（该文件不入库）：
+
+```properties
+sdk.dir=C:/Users/你的用户名/AppData/Local/Android/Sdk
 ```
 
-签名：把 `keystore.properties`（`storeFile` / `storePassword` / `keyAlias` / `keyPassword`）
-放在工程根目录即可；没有它时正式包会回落到 debug 签名。
-`keystore/`、`keystore.properties`、`local.properties` 都在 `.gitignore` 里。
+### 命令行构建
+
+Linux / macOS：
+
+```bash
+export JAVA_HOME=/path/to/jdk-21
+export ANDROID_HOME=/path/to/Android/Sdk
+# 可选：自定义构建输出目录
+# export KB_BUILD_DIR=/path/to/kb-build
+
+./gradlew :app:assembleDebug      # 调试包
+./gradlew :app:assembleRelease    # 正式包
+```
+
+Windows（PowerShell）：
+
+```powershell
+$env:JAVA_HOME = "C:\path\to\jdk-21"
+$env:ANDROID_HOME = "C:\path\to\Android\Sdk"
+# $env:KB_BUILD_DIR = "F:\kb-build"
+
+.\gradlew.bat :app:assembleDebug
+.\gradlew.bat :app:assembleRelease
+```
+
+也可以直接用 Android Studio 打开工程：确认 Gradle JDK 为 21、Android SDK 为 API 35，等待 Gradle 同步完成后，通过 **Build → Build App Bundle(s) / APK(s)** 构建 APK。
+
+### 构建产物
+
+工程通过根目录 `build.gradle.kts` 统一设置构建输出目录（默认 `D:/dev/kb-build`，可通过环境变量 `KB_BUILD_DIR` 或 `GRADLE_BUILD_DIR` 覆盖）：
+
+- 调试包：`<构建目录>/app/outputs/apk/debug/app-debug.apk`（applicationId 带 `.debug` 后缀，可与正式包共存）
+- 正式包：`<构建目录>/app/outputs/apk/release/app-release.apk`
+
+> 提示：使用自定义构建目录时，Windows 下该目录需要与工程目录位于同一磁盘，否则 KSP 会报错；不设置时使用根 `build.gradle.kts` 里的默认路径。
+
+### 版本号
+
+版本号在 `app/build.gradle.kts` 的 `defaultConfig` 中维护：
+
+- `versionName`：展示给用户的版本号，如 `1.9.25`
+- `versionCode`：整数版本号，每次发版必须单调递增
+
+### 签名配置
+
+- **调试包**：自动使用本机 debug 证书签名，可直接安装。
+- **正式包**：根目录没有 `keystore.properties` 时会回落到 debug 签名，方便直接 clone 构建；要发布正式签名包，请准备 keystore 并在根目录创建 `keystore.properties`：
+
+```properties
+storeFile=keystore/release.jks
+storePassword=你的仓库密码
+keyAlias=你的密钥别名
+keyPassword=你的密钥密码
+```
+
+可用 `keytool` 生成密钥：
+
+```bash
+keytool -genkeypair -v -keystore keystore/release.jks -alias release -keyalg RSA -keysize 2048 -validity 10000
+```
+
+**不要提交** `local.properties`、`keystore.properties` 和 `keystore/` 到版本库（这些文件已在 `.gitignore` 中忽略）。
 
 ## 代码结构
 
 ```
-app/src/main/java/com/moning/kebiao/
-├── data/        设置、仓库、迁移、备份（AppSettings 里放着全局作息）
-├── imports/     导入层：sheet/（三种表格读取）、xls/、xlsx/、html/、template/（模板模型与说明）
-├── notify/      闹钟排期、通知、免打扰、保活自检、超级岛适配
-├── schedule/    课表计算（当前课、下一节、周次、倒计时）
-├── ui/          界面：week/（周课表）、settings/、semester/、importer/
-└── widget/      桌面小部件
+.
+├── app/
+│   ├── build.gradle.kts                  应用模块构建脚本
+│   ├── proguard-rules.pro                混淆规则
+│   ├── schemas/                          Room 数据库结构快照
+│   └── src/
+│       ├── main/
+│       │   ├── AndroidManifest.xml
+│       │   ├── java/com/moning/kebiao/
+│       │   │   ├── KeBiaoApp.kt          应用入口
+│       │   │   ├── data/                 设置、仓库、迁移、备份、数据库与数据模型
+│       │   │   ├── imports/              导入层：sheet/、xls/、xlsx/、html/、template/
+│       │   │   ├── notify/               闹钟排期、通知、免打扰、保活自检、超级岛适配（含 miui/）
+│       │   │   ├── schedule/             课表计算（当前课、下一节、周次、倒计时）
+│       │   │   ├── ui/                   界面：week/、settings/、semester/、importer/、course/、theme/
+│       │   │   └── widget/               桌面小部件
+│       │   └── res/                      图标、布局、颜色、字符串等资源
+│       └── debug/                        仅调试变体：悬浮岛预览广播及清单
+├── gradle/                               Gradle Wrapper 与依赖版本目录
+├── gradlew / gradlew.bat                 Gradle Wrapper 启动脚本
+├── build.gradle.kts                      根构建脚本
+├── settings.gradle.kts                   工程设置与仓库配置
+├── gradle.properties                     Gradle / Android 构建参数
+├── LICENSE
+└── README.md
 ```
+
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| `docs/课表导入模块.md` | 导入层：三种表格怎么读、模板模型、体检报告、三步向导、可视化调模板、给 AI 的说明 |
+| `docs/导入模板制作指南.md` | 想手写模板的人看这份 |
+
 
 ## 权限
 
-| 权限 | 为什么 |
-|---|---|
-| `POST_NOTIFICATIONS`、`POST_PROMOTED_NOTIFICATIONS` | 上课提醒；后者用于实时通知（超级岛） |
-| `SCHEDULE_EXACT_ALARM`、`USE_EXACT_ALARM` | 提醒必须准点，晚几分钟就没意义了 |
-| `RECEIVE_BOOT_COMPLETED` | 重启后重建闹钟（闹钟不跨重启） |
-| `WAKE_LOCK`、`VIBRATE` | 提醒响铃/震动 |
-| `FOREGROUND_SERVICE`、`…SPECIAL_USE` | 上课时段的状态栏倒计时 |
-| `SYSTEM_ALERT_WINDOW` | 自带悬浮岛在状态栏区域绘制胶囊（需用户单独授权） |
-| `ACCESS_NOTIFICATION_POLICY` | 上课自动静音（免打扰） |
-| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | 保活引导：不忽略电池优化的话，厂商会冻结后台导致提醒丢失 |
+应用申请的全部权限如下（均来自 `app/src/main/AndroidManifest.xml`）：
+
+| 权限 | 权限代码 | 用途 |
+|---|---|---|
+| 通知 | `POST_NOTIFICATIONS` | 发送上课提醒、课前/课中通知 |
+| 置顶通知 | `POST_PROMOTED_NOTIFICATIONS` | 实时通知（超级岛/焦点通知） |
+| 振动 | `VIBRATE` | 提醒触发时振动 |
+| 唤醒锁 | `WAKE_LOCK` | 提醒触发时保持唤醒，确保按时响铃/震动 |
+| 开机广播 | `RECEIVE_BOOT_COMPLETED` | 重启后重建闹钟（闹钟不跨重启） |
+| 精确闹钟 | `SCHEDULE_EXACT_ALARM` | 按设定时间准点触发提醒 |
+| 使用精确闹钟 | `USE_EXACT_ALARM` | Android 13+ 精确闹钟权限，保证提醒准点 |
+| 前台服务 | `FOREGROUND_SERVICE` | 上课时段保持状态栏倒计时服务运行 |
+| 特殊用途前台服务 | `FOREGROUND_SERVICE_SPECIAL_USE` | 上课时段的状态栏倒计时 |
+| 忽略电池优化 | `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | 保活引导：不忽略电池优化时厂商可能冻结后台导致提醒丢失 |
+| 勿扰模式访问 | `ACCESS_NOTIFICATION_POLICY` | 上课自动静音、下课恢复（免打扰） |
+| 显示在其他应用上层 | `SYSTEM_ALERT_WINDOW` | 自带悬浮岛在状态栏区域绘制胶囊（需用户单独授权） |
+
+此外，应用通过 `<queries>` 声明了小米、华为、荣耀、OPPO、vivo、三星、魅族等厂商的权限/省电设置页包名以及 `io.github.hyperisland`，用于跳转到系统保活设置页和检测 HyperIsland 是否安装，不额外申请权限。
 
 App 不联网（除了拉起系统分享面板），不收集任何数据；课表与设置全部存在本机。
 
+## 测试
+
+当前仓库仅保留构建 APK 所需的源码，不包含 `app/src/test` 单元测试代码与测试样例文件，因此无法直接运行单元测试；如需测试，可在本地补充测试用例后运行：
+
+```bash
+./gradlew :app:testDebugUnitTest
+```
+
 ## 贡献者
 
-- **莫莫的表** 作者 —— 产品定位、需求、全部取舍与验收
-- **DeepSeek Harness**（AI 编程助手，deepseek-flash 模型）—— 代码实现、重构、文档与真机调试
+- **jindongwhatyear** AI使用者 —— 产品定位、需求、全部取舍与验收
+- **DeepSeek Harness&Qoder**（AI 编程助手，deepseek-flash&Qwen 3.8-flash 模型）—— 代码实现、重构、文档与真机调试
+
+  本项目始于2026年9月中，大部分时间使用deepseek-Flash 0910版本构建
+
+
 
 ## 许可
 
