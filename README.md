@@ -211,4 +211,4 @@ App 不联网（除了拉起系统分享面板），不收集任何数据；课�
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。
+MITNC-1.0（MIT + NO CLAUDE License），见 [LICENSE](LICENSE)。
