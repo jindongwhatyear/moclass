@@ -4,6 +4,16 @@
 
 ## 这是什么
 
+<p align="center">
+  <img src="docs/images/app-icon.png" width="128" alt="莫莫的表应用图标">
+</p>
+
+图标由Chat GPT绘制
+
+<p align="center">
+  <img src="docs/images/app-screenshot.jpg" width="320" alt="莫莫的表应用界面">
+</p>
+
 本人是一位大学生，平时课前看课程表的需求较高（因为跟本不记在哪上课）
 
 市面上的课程表软件多数极为臃肿 **比如我一开始用的`超级课程表`** 非常的臃肿，体积大打开慢内置广告以及一堆用不上的功能等问题
