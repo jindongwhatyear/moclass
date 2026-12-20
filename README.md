@@ -23,7 +23,7 @@
 因此在大二学年的第一个学期（又正好赶上大AI时代）让Deep Seek帮我搓了一个离线小体积启动快功能简单的安卓端课表软件
 
 
-当前最新版本 **v1.9.25（versionCode 53）**。 **想直接下载？见 [版本发布](http://160.202.254.65:10201/jindongwhatyear/moclass/releases)。**
+当前最新版本 **v1.9.25（versionCode 53）**。 **想直接下载？见 [版本发布](https://github.com/jindongwhatyear/moclass/releases)。**
 
 
 ---
